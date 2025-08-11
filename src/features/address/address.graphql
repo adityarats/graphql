@@ -1,0 +1,32 @@
+type Location {
+  id: ID!
+  city: String!
+  zip: String!
+}
+
+type Address {
+  id: ID!
+  street: String!
+  locationId: ID!
+  locationDetails: Location
+}
+
+type HomeAddress {
+  landmark: String
+}
+
+type OfficeAddress {
+  companyName: String
+}
+
+union AddressResult = HomeAddress | OfficeAddress
+
+# extend type User @key(fields: "id") {
+#   id: ID! @external
+#   addresses: [Address!]!
+# }
+
+type Query {
+  addresses: [Address!]!
+  searchAddresses: [AddressResult!]!
+}
